@@ -84,7 +84,7 @@ Release 的 tag 形如 `jdcloud_re-cs-02-immortalwrt-openwrt-25.12-pure-26.11.16
 | 文件 | 说明 |
 |------|------|
 | `*squashfs-sysupgrade-*.bin` | 固件本体；已是 OpenWrt / ImmortalWrt 时升级用 |
-| `*squashfs-factory-*.bin` | 首次从原厂固件刷入用（只有 LiBwrt 的 Release 有） |
+| `*squashfs-factory-*.bin` | 首次从原厂固件刷入用（LiBwrt/ImmortalWrt 系的 Release 有；官方 OpenWrt 没有） |
 | `*initramfs-uImage.itb` | 内存启动镜像，用于首次刷机 / 救砖流程 |
 | `*.manifest` | 固件包含的软件包清单 |
 | `Config-*.txt` | 本次编译使用的完整 `.config`，便于复现构建或二次定制 |
@@ -235,7 +235,7 @@ Release 的 tag 形如 `jdcloud_re-cs-02-immortalwrt-openwrt-25.12-pure-26.11.16
 
 ### 刷机步骤
 
-1. **首次从原厂固件刷入**：选文件名带 `factory` 的文件（只有 LiBwrt 的 Release 有），或按教程走 initramfs + sysupgrade 流程；**不要拿 sysupgrade 当 factory 用**。
+1. **首次从原厂固件刷入**：选文件名带 `factory` 的文件（LiBwrt/ImmortalWrt 系有；官方 OpenWrt 没有），或按教程走 initramfs + sysupgrade 流程；**不要拿 sysupgrade 当 factory 用**。
 2. **已是 OpenWrt / ImmortalWrt 要升级**：选文件名带 `sysupgrade` 的文件；在 LuCI「系统 → 备份 / 升级」里上传，同源码同机型升级可保留配置，换源码或换机型建议不保留配置。
 3. **救砖**：能进 U-Boot 就用 TFTP 重新拉 `initramfs-uImage.itb` 启动再 sysupgrade；U-Boot 也坏了用 USB 9008 线刷恢复（需要 9008 工具与原厂还原固件）。
 
