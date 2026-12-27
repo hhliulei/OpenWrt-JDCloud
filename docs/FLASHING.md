@@ -5,11 +5,11 @@
 
 ## 先看：两个文件别用错
 
-每个 Release 里一个机型一般有这两个固件文件（LiBwrt 还多一个 `factory.bin`）：
+每个 Release 里一个机型一般有这两个固件文件（LiBwrt/ImmortalWrt 系还多一个 `factory.bin`；官方 OpenWrt 只有 sysupgrade + initramfs）：
 
 | 文件 | 什么时候用 |
 | --- | --- |
-| `*squashfs-factory-*.bin` | 首次从原厂固件刷入时用（只在 LiBwrt 的 Release 里有） |
+| `*squashfs-factory-*.bin` | 首次从原厂固件刷入时用（LiBwrt/ImmortalWrt 系的 Release 里有；官方 OpenWrt 没有） |
 | `*squashfs-sysupgrade-*.bin` | 已经是 OpenWrt / ImmortalWrt，要升级时用 |
 | `*initramfs-uImage.itb` | 内存启动镜像，用于首次刷机 / 救砖流程（见下） |
 
@@ -46,7 +46,7 @@ sha256sum -c sha256sums.txt
    `*squashfs-sysupgrade-*.bin`，**不要勾选“保留配置”**（原厂配置不通用）。
 6. 等待重启，重新进后台，确认机型、WiFi（雅典娜）、LAN 口都正常。
 
-LiBwrt 的 Release 里有 `factory.bin` 时，第 4-5 步可以简化为直接刷 factory，
+LiBwrt/ImmortalWrt 系的 Release 里有 `factory.bin` 时，第 4-5 步可以简化为直接刷 factory，
 但仍建议先走一遍 initramfs 验证机器没问题。
 
 ## 升级（已是 OpenWrt / ImmortalWrt）
