@@ -361,7 +361,7 @@ jobs:
             echo ""
             echo "📥 下载与刷机说明"
             echo ""
-            echo "- 首次从原厂固件刷入：选文件名带 factory 的文件（只有 LiBwrt 的 Release 有 factory；其余走 initramfs + sysupgrade，见 docs/FLASHING.md）"
+            echo "- 首次从原厂固件刷入：选文件名带 factory 的文件（LiBwrt/ImmortalWrt 系有 factory；官方 OpenWrt 没有，首刷走 initramfs + sysupgrade，见 docs/FLASHING.md）"
             echo "- 已是 OpenWrt / ImmortalWrt 要升级：选文件名带 sysupgrade 的文件"
             echo "- Config-*.txt：本次编译的完整 .config 配置，便于复现或二次定制"
             echo "- Packages-*.txt：本次编译选中的软件包清单"
@@ -412,6 +412,7 @@ jobs:
           body_path: artifacts/release-body.md
           files: |
             artifacts/*.bin
+            artifacts/*.itb
             artifacts/*.manifest
             artifacts/Config-*.txt
             artifacts/Packages-*.txt
