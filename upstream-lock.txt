@@ -4,12 +4,14 @@
 # 记录该次定时构建实际用的各源提交号（git clone --depth=1 拉到的分支最新提交）。
 # 提交信息带 [skip ci]，且本文件不在 push 触发的 paths 里，不会触发新的构建。
 # 内核版本以各 Release 里附的 Config-*.txt / upstream-lock.txt 为准。
-# 最后同步：26.12.20-20.10（UTC+8），对应定时构建 https://github.com/hhliulei/OpenWrt-JDCloud/actions/runs/50596232605
+# 最后同步：27.01.02-22.00（UTC+8），对应定时构建 https://github.com/hhliulei/OpenWrt-JDCloud/actions/runs/53273629964
 #
 # 源码 / 分支 / 构建用提交：
-#   immortalwrt https://github.com/laipeng668/immortalwrt.git openwrt-25.12 105b80088f62f14648f13194e2bfb655c4dee040
-#   libwrt https://github.com/LiBwrt/openwrt-6.x.git 25.12-nss 0baf5dbda5951e2b907e8245492ff1e15cfd7bb1
-#   openwrt https://github.com/openwrt/openwrt.git main 2d24f29baa2b547fe03f7d55e6374b34758cefb6
+#   immortalwrt https://github.com/laipeng668/immortalwrt.git openwrt-25.12 4645c7c1c30939d813da1377e3465c1305f9ad50
+#   libwrt https://github.com/LiBwrt/openwrt-6.x.git 25.12-nss f82a549437f81c710febe33360d85fc03a70df67
+#   openwrt https://github.com/openwrt/openwrt.git main 298c6393ebde296acb810839a2275b9154d8ecf4
+#   注意：openwrt 本次构建中出现多个不同提交（上游在构建期间更新了）：openwrt https://github.com/openwrt/openwrt.git main 3aa794d680a911352b8f008c01a203fd3f6bcf26
+openwrt https://github.com/openwrt/openwrt.git main 86dd37f9bf4efbfc808197d1786c8807d92b9cac
 #
 # 追加的插件 feed（scripts/diy-part1.sh）：
 #   src-git openclash    https://github.com/vernesong/OpenClash.git
